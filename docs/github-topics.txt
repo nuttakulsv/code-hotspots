@@ -1,0 +1,21 @@
+Description:
+Find the files to refactor first: hotspots (change frequency × complexity), bus factor and change coupling from your git history. One npx command, offline, any language.
+
+Topics:
+technical-debt
+hotspots
+code-quality
+refactoring
+git
+git-history
+bus-factor
+knowledge-map
+change-coupling
+code-analysis
+software-analytics
+treemap
+tech-lead
+engineering-management
+cli
+typescript
+nodejs

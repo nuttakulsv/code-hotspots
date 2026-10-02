@@ -1,0 +1,66 @@
+{
+  "name": "code-hotspots",
+  "version": "0.1.0",
+  "description": "Find the files to refactor first: hotspots (change frequency x complexity), bus factor and change coupling from your git history. One command, offline.",
+  "keywords": [
+    "hotspots",
+    "technical-debt",
+    "code-quality",
+    "git",
+    "git-history",
+    "bus-factor",
+    "knowledge-map",
+    "change-coupling",
+    "refactoring",
+    "code-analysis",
+    "treemap",
+    "cli"
+  ],
+  "homepage": "https://github.com/nuttakulsv/code-hotspots#readme",
+  "bugs": "https://github.com/nuttakulsv/code-hotspots/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nuttakulsv/code-hotspots.git"
+  },
+  "license": "MIT",
+  "author": "nuttakulsv",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "code-hotspots": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "oxlint src test scripts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "images": "tsx scripts/readme-images.ts",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^22.20.5",
+    "oxlint": "^1.86.0",
+    "prettier": "^3.9.9",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
+  }
+}
