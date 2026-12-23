@@ -5,7 +5,6 @@
 ชี้ไปที่ git repo แล้วมันจะบอกว่าควร refactor ไฟล์ไหนก่อน ไฟล์ไหนมีคนเข้าใจอยู่คนเดียว และไฟล์ไหนผูกกันอยู่แบบที่ไม่มีใครตั้งใจ ใช้คำสั่งเดียว ไม่ต้องตั้งค่า และข้อมูลไม่ออกจากเครื่อง
 
 [![CI](https://github.com/nuttakulsv/code-hotspots/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/code-hotspots/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/code-hotspots.svg)](https://www.npmjs.com/package/code-hotspots)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![Treemap ของ repo express กล่องใหญ่คือไฟล์ที่มีโค้ดเยอะ สีแดงคือ hotspot](docs/express.png)
@@ -14,14 +13,14 @@
 
 ```bash
 cd your-repo
-npx code-hotspots
-npx code-hotspots -o report.html   # treemap แบบกดเล่นได้ เปิดในเบราว์เซอร์
+npx github:nuttakulsv/code-hotspots
+npx github:nuttakulsv/code-hotspots -o report.html   # treemap แบบกดเล่นได้ เปิดในเบราว์เซอร์
 ```
 
 ## หน้าตาผลลัพธ์
 
 ```console
-$ npx code-hotspots ~/src/express --all --top 5
+$ npx github:nuttakulsv/code-hotspots ~/src/express --all --top 5
 express  2009-06-26 to 2026-09-29 · 1718 commits · 240 authors (12 active) · 195 files · 18,349 lines
 
 Hotspots  changed often and complex: refactor these first
@@ -52,10 +51,10 @@ Knowledge islands  one person made 80%+ of the changes
 
 ## ติดตั้ง
 
-ไม่ต้องติดตั้ง `npx code-hotspots` จะดึงเวอร์ชันล่าสุดมารันเลย ถ้าอยากติดตั้งไว้ใช้ประจำ:
+ไม่ต้องติดตั้ง `npx github:nuttakulsv/code-hotspots` จะดึงเวอร์ชันล่าสุดมารันเลย ถ้าอยากติดตั้งไว้ใช้ประจำ:
 
 ```bash
-npm install -g code-hotspots
+npm install -g github:nuttakulsv/code-hotspots
 ```
 
 ต้องมี Node.js 20 ขึ้นไป และมีคำสั่ง `git` ในเครื่อง ไม่มี dependency ตอนรัน
@@ -98,7 +97,7 @@ code-hotspots -o hotspots.html -o hotspots.json
 ถ้าจะเอาไปใช้ใน script ให้ใช้ `--format json`:
 
 ```bash
-npx code-hotspots --format json | jq -r '.files[:5][] | "\(.score)\t\(.path)"'
+npx github:nuttakulsv/code-hotspots --format json | jq -r '.files[:5][] | "\(.score)\t\(.path)"'
 ```
 
 ### การข้ามไฟล์
