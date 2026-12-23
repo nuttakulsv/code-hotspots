@@ -5,7 +5,6 @@ English | [ภาษาไทย](README.th.md)
 Point it at a git repository and it tells you which files to refactor first, who is the only person who understands them, and which files secretly depend on each other. One command, no setup, nothing leaves your machine.
 
 [![CI](https://github.com/nuttakulsv/code-hotspots/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/code-hotspots/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/code-hotspots.svg)](https://www.npmjs.com/package/code-hotspots)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ![Treemap of the express repository: box size is lines of code, red boxes are hotspots](docs/express.png)
@@ -14,14 +13,14 @@ Point it at a git repository and it tells you which files to refactor first, who
 
 ```bash
 cd your-repo
-npx code-hotspots
-npx code-hotspots -o report.html   # interactive treemap, open it in a browser
+npx github:nuttakulsv/code-hotspots
+npx github:nuttakulsv/code-hotspots -o report.html   # interactive treemap, open it in a browser
 ```
 
 ## What it looks like
 
 ```console
-$ npx code-hotspots ~/src/express --all --top 5
+$ npx github:nuttakulsv/code-hotspots ~/src/express --all --top 5
 express  2009-06-26 to 2026-09-29 · 1718 commits · 240 authors (12 active) · 195 files · 18,349 lines
 
 Hotspots  changed often and complex: refactor these first
@@ -69,10 +68,10 @@ Your version control already knows what matters. Complex code that nobody touche
 
 ## Install
 
-Nothing to install, `npx code-hotspots` runs the latest version. To keep it around:
+Nothing to install, `npx github:nuttakulsv/code-hotspots` runs the latest version. To keep it around:
 
 ```bash
-npm install -g code-hotspots
+npm install -g github:nuttakulsv/code-hotspots
 ```
 
 Requires Node.js 20 or newer and `git` on your PATH. There are no runtime dependencies.
@@ -115,7 +114,7 @@ The HTML report is a single file with no external requests, so it works offline 
 `--format json` prints the whole report for scripts:
 
 ```bash
-npx code-hotspots --format json | jq -r '.files[:5][] | "\(.score)\t\(.path)"'
+npx github:nuttakulsv/code-hotspots --format json | jq -r '.files[:5][] | "\(.score)\t\(.path)"'
 ```
 
 ### Ignoring files
